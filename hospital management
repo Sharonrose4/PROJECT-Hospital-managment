@@ -1,0 +1,92 @@
+import java.util.*;
+
+public class HospitalManagement {
+    static Scanner sc = new Scanner(System.in);
+
+    // Patients
+    static String[] pName = new String[20], pDisease = new String[20];
+    static int[] pAge = new int[20], pDoctor = new int[20];
+    static int pCount = 0;
+
+    // Doctors
+    static String[] dName = new String[10], dSpec = new String[10];
+    static int dCount = 0;
+
+    // Bills
+    static double[] bill = new double[20], paid = new double[20];
+
+    public static void main(String[] args) {
+        addDoctor("Dr. Ravi", "Cardiology");
+        addDoctor("Dr. Meena", "Neurology");
+        addPatient("Arjun", 45, "Fever", 0);
+        addPatient("Priya", 30, "Migraine", 1);
+        bill[0] = 3000; bill[1] = 5000;
+
+        while (true) {
+            System.out.println("""
+                \n==== HOSPITAL MANAGEMENT ====
+                1.Add Doctor    2.List Doctors
+                3.Add Patient   4.List Patients
+                5.Pay Bill      6.Bill Status
+                0.Exit""");
+            int ch = sc.nextInt(); sc.nextLine();
+            switch (ch) {
+                case 1 -> { System.out.print("Name: ");       String n=sc.nextLine();
+                             System.out.print("Specialization: "); String s=sc.nextLine();
+                             addDoctor(n, s); }
+                case 2 -> listDoctors();
+                case 3 -> { System.out.print("Name: ");    String n=sc.nextLine();
+                             System.out.print("Age: ");     int a=sc.nextInt(); sc.nextLine();
+                             System.out.print("Disease: "); String d=sc.nextLine();
+                             listDoctors();
+                             System.out.print("Doctor ID: "); int did=sc.nextInt(); sc.nextLine();
+                             System.out.print("Bill Amt: "); bill[pCount]=sc.nextDouble(); sc.nextLine();
+                             addPatient(n, a, d, did); }
+                case 4 -> listPatients();
+                case 5 -> payBill();
+                case 6 -> billStatus();
+                case 0 -> { System.out.println("Bye!"); return; }
+                default -> System.out.println("Invalid.");
+            }
+        }
+    }
+
+    static void addDoctor(String n, String s) {
+        dName[dCount]=n; dSpec[dCount]=s;
+        System.out.println("Doctor added. ID:"+dCount++);
+    }
+
+    static void listDoctors() {
+        System.out.println("ID  Name            Specialization");
+        for (int i=0;i<dCount;i++)
+            System.out.printf("%-3d %-16s %s%n", i, dName[i], dSpec[i]);
+    }
+
+    static void addPatient(String n, int a, String d, int did) {
+        pName[pCount]=n; pAge[pCount]=a; pDisease[pCount]=d; pDoctor[pCount]=did;
+        System.out.println("Patient added. ID:"+pCount++);
+    }
+
+    static void listPatients() {
+        System.out.println("ID  Name        Age  Disease      Doctor");
+        for (int i=0;i<pCount;i++)
+            System.out.printf("%-3d %-11s %-5d %-13s %s%n",
+                i, pName[i], pAge[i], pDisease[i], dName[pDoctor[i]]);
+    }
+
+    static void payBill() {
+        listPatients();
+        System.out.print("Patient ID: "); int id=sc.nextInt(); sc.nextLine();
+        System.out.printf("Total: %.0f | Paid: %.0f | Due: %.0f%n", bill[id], paid[id], bill[id]-paid[id]);
+        System.out.print("Pay amount: "); double amt=sc.nextDouble(); sc.nextLine();
+        paid[id]+=amt;
+        System.out.printf("Done. Remaining: %.0f%n", bill[id]-paid[id]);
+    }
+
+    static void billStatus() {
+        System.out.println("ID  Name        Total     Paid      Due");
+        for (int i=0;i<pCount;i++)
+            System.out.printf("%-3d %-11s %-9.0f %-9.0f %.0f%n",
+                i, pName[i], bill[i], paid[i], bill[i]-paid[i]);
+    }
+}
